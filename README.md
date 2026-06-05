@@ -1,48 +1,68 @@
-# Clockrow-HP
+# C-lock-row 公式ホームページ
 
-This template should help get you started developing with Vue 3 in Vite.
+謎解き制作団体「C-lock-row」の公式ホームページのソースコードです。
+このサイトは、プログラミングの知識がないメンバーでも、簡単に過去の公演情報やテキストの更新ができるように設計されています。
 
-## Recommended IDE Setup
+## 📝 サイトの更新方法（非エンジニア向け）
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+### 1. 過去の公演（Works）を追加・修正したい場合
 
-## Recommended Browser Setup
+`src/data/works.ts` を編集します。ファイル内に過去の公演情報がリスト形式で定義されています。
+新しい公演を追加する場合は、既存のデータを参考に新しいデータを追加してください。
+項目の詳細な書き方やルールについては `docs/data.md` を参照してください。
+また、公演のメインビジュアルなどの画像を追加する場合は、`public/MV/` フォルダに画像ファイルを配置し、コード内の `mainVisualUrl` に `/MV/ファイル名.png` のようにパスを指定してください。
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+### 2. 団体概要（About）や募集要項（Recruit）、Newsの文章を変えたい場合
 
-## Type Support for `.vue` Imports in TS
+これらの文章は、各ページの画面表示用ファイル（`.vue`）に直接記述されています。
+テキストを変更したい場合は、以下の該当ファイルを編集してください。
+- **団体概要（About） / 募集要項（Recruit）**: `src/views/AboutPage.vue`
+- **トップページのNews / About / Recruitなどの抜粋**: `src/views/HomePage.vue`
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+## 💻 開発環境のセットアップ（エンジニア向け）
 
-## Customize configuration
+ローカル環境でサイトを動かす、開発する場合の手順です。
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+### 必須要件
 
-## Project Setup
+- Node.js (最新のLTSバージョン)
+- **pnpm** (パッケージマネージャー)
 
-```sh
-pnpm install
-```
+### インストールと起動
 
-### Compile and Hot-Reload for Development
+1. リポジトリをクローンし、プロジェクトフォルダに移動します。
+2. 依存パッケージをインストールします。
 
-```sh
-pnpm dev
-```
+   ```bash
+   pnpm install
+   ```
 
-### Type-Check, Compile and Minify for Production
+3. 開発用サーバーを立ち上げます。
 
-```sh
-pnpm build
-```
+   ```bash
+   pnpm run dev
+   ```
 
-### Lint with [ESLint](https://eslint.org/)
+   ブラウザで `http://localhost:5173/` にアクセスすると、プレビューが表示されます。
+   ファイルを編集して保存すると、自動的に画面が更新されます。
 
-```sh
-pnpm lint
-```
+### その他のコマンド
+
+- **テストの実行 (Vitest)**
+
+  ```bash
+  pnpm run test:unit
+  ```
+
+- **コードの自動整形 (Prettier/ESLint)**
+
+  ```bash
+  pnpm run format
+  pnpm run lint
+  ```
+
+- **本番用のビルド**
+
+  ```bash
+  pnpm run build
+  ```
