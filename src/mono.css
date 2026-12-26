@@ -92,6 +92,9 @@
   display: block;
   padding: 36px 0 50px;
 }
+.mono #performance {
+  border-bottom: 0;
+}
 .mono #works h2 {
   margin-bottom: 24px;
 }
