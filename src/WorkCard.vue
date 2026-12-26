@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import WorkPoster from './WorkPoster.vue'
-import type { Work } from './works'
+import { formatWorkMonth, type Work } from './works'
 
-defineProps<{ work: Work }>()
+defineProps<{ work: Work; date: string }>()
 </script>
 
 <template>
@@ -14,7 +14,7 @@ defineProps<{ work: Work }>()
     <WorkPoster :work="work" />
     <div class="caption">
       <div class="metadata">
-        <time :datetime="work.date.replace('.', '-')">{{ work.date }}</time>
+        <time :datetime="date">{{ formatWorkMonth(date) }}</time>
         <span>{{ work.format }}</span>
       </div>
       <h2 class="entry-title">

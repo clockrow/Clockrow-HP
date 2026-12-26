@@ -4,14 +4,16 @@ import WorkCard from './WorkCard.vue'
 import { selectedWorkCategories } from './workFilters'
 import { workCategoryByFormat, works, type WorkCategory } from './works'
 
-// 元の掲載順を保つため、同月の作品は比較結果を 0 にする。
-const sortedWorks = [...works].sort((a, b) => b.date.localeCompare(a.date))
+// 最も早い開催回の初日を基準にし、同日の作品は元の掲載順を保つ。
+const sortedWorks = works
+  .map((work) => ({ work, date: work.history?.at(-1)?.date ?? work.date }))
+  .sort((a, b) => b.date.localeCompare(a.date))
 const categories = [...new Set(Object.values(workCategoryByFormat))]
 const showAll = computed(() => selectedWorkCategories.value.length === 0)
 const visibleWorks = computed(() =>
   showAll.value
     ? sortedWorks
-    : sortedWorks.filter((work) =>
+    : sortedWorks.filter(({ work }) =>
         selectedWorkCategories.value.includes(workCategoryByFormat[work.format]),
       ),
 )
@@ -44,7 +46,7 @@ function toggleCategory(category: WorkCategory) {
     </div>
     <p class="work-count" role="status">{{ visibleWorks.length }}件／全{{ works.length }}件</p>
     <div class="entries">
-      <WorkCard v-for="work in visibleWorks" :key="work.id" :work="work" />
+      <WorkCard v-for="{ work, date } in visibleWorks" :key="work.id" :work="work" :date="date" />
     </div>
   </div>
 </template>

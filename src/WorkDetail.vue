@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Work } from './works'
+import { formatWorkMonth, type Work } from './works'
 import WorkPoster from './WorkPoster.vue'
 
 defineProps<{ work: Work }>()
@@ -14,7 +14,7 @@ defineProps<{ work: Work }>()
       <WorkPoster :work="work" detail />
       <div>
         <div class="metadata">
-          {{ work.date }}<span>{{ work.format }}</span
+          {{ formatWorkMonth(work.date) }}<span>{{ work.format }}</span
           ><b :class="{ ended: work.status.endsWith('終了') }">{{ work.status }}</b>
         </div>
         <h1>{{ work.title }}</h1>
@@ -41,7 +41,7 @@ defineProps<{ work: Work }>()
             :key="event.date + event.edition"
             class="history-entry"
           >
-            <time class="metadata" :datetime="event.date.replace('.', '-')">{{ event.date }}</time>
+            <time class="metadata" :datetime="event.date">{{ formatWorkMonth(event.date) }}</time>
             <h3>{{ event.edition }}</h3>
             <img v-if="event.image" :src="event.image" alt="" loading="lazy" />
             <dl v-if="event.facts">

@@ -13,6 +13,7 @@ export const workCategoryByFormat = {
 export type WorkCategory = (typeof workCategoryByFormat)[keyof typeof workCategoryByFormat]
 
 interface WorkAppearance {
+  // 開催回の初日。日まで確認できない場合は年月を使う。
   date: string
   edition: string
   image?: string
@@ -24,6 +25,7 @@ export interface Work {
   id: string
   title: string
   format: keyof typeof workCategoryByFormat
+  // 直近の開催回の初日、または公開日・販売開始日。
   date: string
   status: '開催終了' | '出展終了' | '開催予定' | '開催中' | '公開中' | '販売中' | '通販'
   image: string
@@ -35,6 +37,10 @@ export interface Work {
   afterPlay?: { label: string; url: string }[]
 }
 
+export function formatWorkMonth(date: string) {
+  return date.slice(0, 7).replace('-', '.')
+}
+
 // 画像は各開催回の公開版を使用。横長の告知画像が別にある場合は cardImage に指定する。
 export const performance: Work = {
   id: 'cargo',
@@ -42,7 +48,7 @@ export const performance: Work = {
   cardImage: '/works/cargo-wide.webp',
   title: 'CARGO',
   format: 'ホール公演',
-  date: '2027.02',
+  date: '2027-02-06',
   status: '開催予定',
   summary:
     '機密資料を積んだ輸送船に、仲間が潜入した。情報班のあなたは、届いた通信を読み解き、船内の仲間に指示を送る。',
@@ -78,7 +84,7 @@ const atHome: Work[] = [
     image: '/works/unidentified.webp',
     title: '正体不明',
     format: 'Web謎',
-    date: '2022.04',
+    date: '2022-04-30',
     status: '公開中',
     summary: '知識と試行錯誤を頼りに、目の前の謎の正体を見極めよう。',
     facts: {
@@ -102,7 +108,7 @@ const atHome: Work[] = [
     image: '/works/comaze.webp',
     title: 'CoMaze',
     format: 'Web謎',
-    date: '2022.05',
+    date: '2022-05-06',
     status: '公開中',
     summary: '仲間と力を合わせて、迷路に挑む長編のWeb謎。',
     facts: {
@@ -122,7 +128,7 @@ const atHome: Work[] = [
     image: '/works/colorful.webp',
     title: 'カラフル',
     format: 'Web謎',
-    date: '2025.12',
+    date: '2025-12',
     status: '販売中',
     summary: '色と画面の仕掛けを手がかりに、試行錯誤しながら進めるWeb謎。',
     facts: {
@@ -146,7 +152,7 @@ const atHome: Work[] = [
     image: '/works/tenbai.webp',
     title: '転売注意',
     format: '持ち帰り謎',
-    date: '2023.10',
+    date: '2023-10-27',
     status: '通販',
     summary: '物語の始まりは、ある架空の転売騒動。自宅に届くキットで謎に挑もう。',
     facts: {
@@ -171,14 +177,14 @@ export const pastWorks: Work[] = [
     image: '/works/mieru-osaka.webp',
     title: 'みえる謎展',
     format: '展示',
-    date: '2026.11',
+    date: '2026-11-14',
     status: '開催終了',
     summary: '展示を眺めながら、自分のペースで「みえる謎」を巡る、自由入場の謎解き展。',
     facts: {},
     links: [],
     history: [
       {
-        date: '2026.11',
+        date: '2026-11-14',
         edition: '大阪',
         facts: {
           開催日: '2026年11月14日・15日',
@@ -195,7 +201,7 @@ export const pastWorks: Work[] = [
         ],
       },
       {
-        date: '2025.03',
+        date: '2025-03-16',
         edition: '謎キャン2025',
         image: '/works/archive/mieru-nazocam.webp',
         facts: {
@@ -223,7 +229,7 @@ export const pastWorks: Work[] = [
     image: '/works/koudaisai-2026.webp',
     title: 'ナゾトキ防空隊魔法部！〜隕石防衛ミッション〜',
     format: '周遊',
-    date: '2026.10',
+    date: '2026-10-10',
     status: '開催終了',
     summary: 'スマートフォンと冊子を片手にキャンパスを巡り、迫り来る隕石から工大祭を守ろう。',
     facts: {
@@ -242,7 +248,7 @@ export const pastWorks: Work[] = [
     image: '/works/nibunnoichi.webp',
     title: 'ニブンノイチ',
     format: 'ホール公演',
-    date: '2026.08',
+    date: '2026-08-29',
     status: '開催終了',
     summary: 'かつての公演のあらゆるものが半分になったら、あなたのチームは最後まで解き切れるか。',
     facts: {
@@ -277,7 +283,7 @@ const archivedWorks: (Omit<Work, 'date' | 'facts' | 'links'> & {
       '記憶をなくした主人公と、手元に残された1枚の写真。謎を解きながら、その写真をめぐる物語をたどる。',
     history: [
       {
-        date: '2026.11',
+        date: '2026-11-07',
         edition: 'ナゾトキマーケット2026',
         facts: {
           開催日: '2026年11月7日・8日',
@@ -305,7 +311,7 @@ const archivedWorks: (Omit<Work, 'date' | 'facts' | 'links'> & {
     summary: '「+1」をテーマに、「告白」「１との遭遇」「カイフウ」の3作品を収録した持ち帰り謎。',
     history: [
       {
-        date: '2026.11',
+        date: '2026-11-07',
         edition: 'ナゾトキマーケット2026',
         facts: {
           開催日: '2026年11月7日・8日',
@@ -332,7 +338,7 @@ const archivedWorks: (Omit<Work, 'date' | 'facts' | 'links'> & {
     summary: '錬成術の専門学校の入学試験に挑む。錬成を使ったパズルを解き、合格を目指そう。',
     history: [
       {
-        date: '2026.09',
+        date: '2026-09-05',
         edition: '東京',
         facts: {
           開催日: '2026年9月5日・6日',
@@ -354,7 +360,7 @@ const archivedWorks: (Omit<Work, 'date' | 'facts' | 'links'> & {
     summary: '研究室を最後に姿を消した友人。研究室に残された装置を使って、友人を救い出そう。',
     history: [
       {
-        date: '2026.03',
+        date: '2026-03-14',
         edition: '謎キャン2026',
         facts: {
           開催日: '2026年3月14日・15日',
@@ -385,7 +391,7 @@ const archivedWorks: (Omit<Work, 'date' | 'facts' | 'links'> & {
     summary: '謎の答えが実体化する装置を使い、自分たちのペースで謎を解き進めるカフェ型公演。',
     history: [
       {
-        date: '2026.03',
+        date: '2026-03-08',
         edition: '彩燕祭2026',
         facts: {
           開催日時: '2026年3月8日 9:30〜18:00',
@@ -410,7 +416,7 @@ const archivedWorks: (Omit<Work, 'date' | 'facts' | 'links'> & {
       'ありふれた謎解き公演に見えた会場で、告げられたのは第2ステップから始めるというルール。',
     history: [
       {
-        date: '2025.12',
+        date: '2025-12-24',
         edition: '東京',
         facts: {
           開催期間: '2025年12月24日〜28日',
@@ -438,7 +444,7 @@ const archivedWorks: (Omit<Work, 'date' | 'facts' | 'links'> & {
     summary: 'まだ印刷されていない問題を掲げた、チームで謎を解きながら物語を進める公演。',
     history: [
       {
-        date: '2025.12',
+        date: '2025-12-20',
         edition: '東京最宴祭２',
         facts: {
           開催日: '2025年12月20日・21日',
@@ -465,7 +471,7 @@ const archivedWorks: (Omit<Work, 'date' | 'facts' | 'links'> & {
     summary: '工大祭実行委員会と共同制作した、大岡山キャンパスを巡る謎解き。',
     history: [
       {
-        date: '2025.11',
+        date: '2025-11-02',
         edition: '工大祭2025',
         facts: {
           開催日: '2025年11月2日',
@@ -491,7 +497,7 @@ const archivedWorks: (Omit<Work, 'date' | 'facts' | 'links'> & {
     summary: '会場で受け取った冊子を片手に大岡山を歩く、第3回の街歩き謎解き。',
     history: [
       {
-        date: '2025.10',
+        date: '2025-10-27',
         edition: '大岡山',
         facts: {
           開催期間: '2025年10月27日〜11月2日',
@@ -522,7 +528,7 @@ const archivedWorks: (Omit<Work, 'date' | 'facts' | 'links'> & {
     summary: 'C-lock-rowのレーベルブラックによる、高難度の謎に挑むルーム公演。',
     history: [
       {
-        date: '2025.05',
+        date: '2025-05-03',
         edition: '謎解きフェスタ',
         facts: {
           開催日: '2025年5月3日・4日',
@@ -543,7 +549,7 @@ const archivedWorks: (Omit<Work, 'date' | 'facts' | 'links'> & {
         ],
       },
       {
-        date: '2025.03',
+        date: '2025-03-15',
         edition: '謎キャン2025',
         facts: {
           開催日: '2025年3月15日・16日',
@@ -574,7 +580,7 @@ const archivedWorks: (Omit<Work, 'date' | 'facts' | 'links'> & {
     summary: '大岡山の街と「飛びまち」の会場を使った、2024年の街歩き謎解き。',
     history: [
       {
-        date: '2024.10',
+        date: '2024-10-21',
         edition: '大岡山',
         facts: {
           開催期間: '2024年10月21日〜27日',
@@ -605,7 +611,7 @@ const archivedWorks: (Omit<Work, 'date' | 'facts' | 'links'> & {
     summary: 'テレビ番組の収録を訪れたあなたが、解答に制限のある謎解きに挑む。',
     history: [
       {
-        date: '2024.01',
+        date: '2024-01-13',
         edition: '謎解きフェスタ',
         facts: {
           開催日: '2024年1月13日・14日',
@@ -632,7 +638,7 @@ const archivedWorks: (Omit<Work, 'date' | 'facts' | 'links'> & {
     summary: 'シロタ博士の発明品がもたらす、不思議なパズルに挑む謎解き公演。',
     history: [
       {
-        date: '2023.11',
+        date: '2023-11-04',
         edition: 'ナゾガク2023',
         facts: {
           開催日: '2023年11月4日・5日',
@@ -659,7 +665,7 @@ const archivedWorks: (Omit<Work, 'date' | 'facts' | 'links'> & {
     summary: '大岡山で寄り道を楽しみながら、街を舞台にした謎に挑む。',
     history: [
       {
-        date: '2023.10',
+        date: '2023-10-23',
         edition: '大岡山',
         facts: {
           開催期間: '2023年10月23日〜29日',
@@ -685,7 +691,7 @@ const archivedWorks: (Omit<Work, 'date' | 'facts' | 'links'> & {
       '少年の失われた記憶をたどる「追憶」と、世界の終焉に立ち向かう「終焉」。2つのルーム公演を巡るコラボ企画。',
     history: [
       {
-        date: '2017.02',
+        date: '2017-02-18',
         edition: '東京・小川町',
         facts: {
           開催期間: '2017年2月18日〜26日',
