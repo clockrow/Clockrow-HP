@@ -8,7 +8,13 @@ defineProps<{ work: Work; detail?: boolean; featured?: boolean }>()
   <img
     class="poster"
     :src="detail ? work.image : (work.cardImage ?? work.image)"
-    :alt="detail ? work.title + 'のメインビジュアル' : ''"
+    :alt="
+      detail
+        ? work.image === '/logo.png'
+          ? 'C-lock-rowのロゴ'
+          : work.title + 'のメインビジュアル'
+        : ''
+    "
     :loading="detail || featured ? 'eager' : 'lazy'"
     :fetchpriority="featured ? 'high' : 'auto'"
   />

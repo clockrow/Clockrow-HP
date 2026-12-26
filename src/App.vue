@@ -11,11 +11,11 @@ const route = useRoute()
 const open = ref(false)
 const design = useDesign()
 const sections = [
-  ['works', '作品一覧'],
-  ['about', '団体紹介'],
-  ['join', '新歓・入会'],
-  ['contact', 'お問い合わせ'],
-]
+  ['作品一覧', '/works'],
+  ['団体紹介', '/', '#about'],
+  ['新歓・入会', '/', '#join'],
+  ['お問い合わせ', '/', '#contact'],
+] as const
 </script>
 
 <template>
@@ -49,9 +49,9 @@ const sections = [
       </button>
       <nav id="links" :class="{ open }" aria-label="メイン">
         <RouterLink
-          v-for="[id, label] in sections"
-          :key="id"
-          :to="{ path: '/', query: route.query, hash: '#' + id }"
+          v-for="[label, path, hash] in sections"
+          :key="label"
+          :to="{ path, query: route.query, hash }"
           @click="open = false"
           >{{ label }}</RouterLink
         >

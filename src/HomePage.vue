@@ -4,8 +4,7 @@ import { computed } from 'vue'
 import { useDesign } from './design'
 import { pastWorks } from './works'
 import MonoLineup from './MonoLineup.vue'
-import ArchiveLinks from './ArchiveLinks.vue'
-import WorkPoster from './WorkPoster.vue'
+import WorkCard from './WorkCard.vue'
 
 const design = useDesign()
 const mono = computed(() => design.value === 'mono')
@@ -22,40 +21,11 @@ const social = 'https://x.com/C_lock_row'
         <span>これまでの作品</span>
       </h2>
       <div class="entries">
-        <RouterLink
-          v-for="work in pastWorks"
-          :key="work.id"
-          :to="{ path: '/works/' + work.id, query: $route.query }"
-          class="entry"
-        >
-          <WorkPoster :work="work" />
-          <div class="caption">
-            <div class="metadata">
-              <time :datetime="work.date.replace('.', '-')">{{ work.date }}</time>
-              <span>{{ work.format }}</span>
-            </div>
-            <h3>
-              <span
-                v-for="part in work.title.split(/(?=〜[^〜])/)"
-                :key="part"
-                class="title-part"
-                >{{ part }}</span
-              >
-            </h3>
-            <p v-if="mono">{{ work.summary }}</p>
-          </div>
-          <svg
-            viewBox="0 0 20 20"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.5"
-            aria-hidden="true"
-          >
-            <path d="m7 3 7 7-7 7" />
-          </svg>
-        </RouterLink>
+        <WorkCard v-for="work in pastWorks" :key="work.id" :work="work" :show-summary="mono" />
       </div>
-      <ArchiveLinks v-if="mono" />
+      <RouterLink class="works-link" :to="{ path: '/works', query: $route.query }">
+        これまでの作品を見る <span aria-hidden="true">→</span>
+      </RouterLink>
     </section>
   </div>
   <section id="about">

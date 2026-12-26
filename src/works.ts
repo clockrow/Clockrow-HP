@@ -1,3 +1,11 @@
+interface WorkAppearance {
+  date: string
+  edition: string
+  image?: string
+  facts?: Record<string, string>
+  links: { label: string; url: string }[]
+}
+
 export interface Work {
   id: string
   title: string
@@ -9,6 +17,7 @@ export interface Work {
   summary: string
   facts: Record<string, string>
   links: { label: string; url: string; primary?: boolean }[]
+  history?: WorkAppearance[]
   afterPlay?: { label: string; url: string }[]
 }
 
@@ -155,18 +164,48 @@ export const pastWorks: Work[] = [
     date: '2026.11',
     status: '開催終了',
     summary: '展示を眺めながら、自分のペースで「みえる謎」を巡る、自由入場の謎解き展。',
-    facts: {
-      開催日: '2026年11月14日・15日',
-      開催時間: '10:30〜20:00',
-      入場料: '300円',
-      会場: '大阪・浪速区民センター 第7会議室',
-      プレイ人数: '1人',
-      所要時間: '5分〜',
-      入場方法: 'チケット購入日のみ再入場可',
-      ハッシュタグ: '#しろくろみえるな',
-    },
-    links: [
-      { label: '大阪展示の記録を見る', url: 'https://escape.id/Clockrow-org/e-mierunazoten/' },
+    facts: {},
+    links: [],
+    history: [
+      {
+        date: '2026.11',
+        edition: '大阪',
+        facts: {
+          開催日: '2026年11月14日・15日',
+          開催時間: '10:30〜20:00',
+          入場料: '300円',
+          会場: '大阪・浪速区民センター 第7会議室',
+          プレイ人数: '1人',
+          所要時間: '5分〜',
+          入場方法: 'チケット購入日のみ再入場可',
+          ハッシュタグ: '#しろくろみえるな',
+        },
+        links: [
+          { label: '大阪展示の記録を見る', url: 'https://escape.id/Clockrow-org/e-mierunazoten/' },
+        ],
+      },
+      {
+        date: '2025.03',
+        edition: '謎キャン2025',
+        image: '/works/archive/mieru-nazocam.webp',
+        facts: {
+          開催日: '2025年3月16日',
+          会場: '東京・蔵前 街ハック！本社 2階222',
+          プレイ人数: '1人以上',
+          所要時間: '5分〜',
+          入場料: '1人300円',
+        },
+        links: [
+          {
+            label: '謎キャン2025の作品紹介',
+            url: 'https://ivory965016.studio.site/contents/mieru_nazoten',
+          },
+          {
+            label: '謎キャン2025の展示情報',
+            url: 'https://escape.id/nazocam2025-org/e-Clockrow_222_/',
+          },
+        ],
+      },
     ],
   },
   {
@@ -214,144 +253,449 @@ export const pastWorks: Work[] = [
   },
 ]
 
-export const works = [performance, ...atHome, ...pastWorks]
-
-// 各開催回に対応する主催者・共催者の一般向け案内。
-export const archive = [
+// 各作品の履歴は新しい開催回から並べる。
+const archivedWorks: (Omit<Work, 'date' | 'facts' | 'links'> & {
+  history: [WorkAppearance, ...WorkAppearance[]]
+})[] = [
   {
-    date: '2026.11',
-    format: '持ち帰り謎',
+    id: 'nakushimono',
     title: 'なくしもの',
-    image: '/works/archive/nakushimono.webp',
-    edition: 'ナゾトキマーケット2026',
-    url: 'https://www.scrapmagazine.com/s/nazomarket/product/product.html?pno=p149',
-  },
-  {
-    date: '2026.11',
     format: '持ち帰り謎',
+    image: '/works/archive/nakushimono.webp',
+    status: '出展終了',
+    summary:
+      '記憶をなくした主人公と、手元に残された1枚の写真。謎を解きながら、その写真をめぐる物語をたどる。',
+    history: [
+      {
+        date: '2026.11',
+        edition: 'ナゾトキマーケット2026',
+        facts: {
+          開催日: '2026年11月7日・8日',
+          会場: '東京ドームシティ プリズムホール',
+          販売価格: '1,000円',
+          必要なもの: 'Webサイトを閲覧できる端末、はさみ',
+          レーベル: 'ホワイト（ヒントあり）',
+          注意事項: '色の識別が必要な謎があります。',
+        },
+        links: [
+          {
+            label: '出展商品の紹介',
+            url: 'https://www.scrapmagazine.com/s/nazomarket/product/product.html?pno=p149',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: '111',
     title: '111',
+    format: '持ち帰り謎',
     image: '/works/archive/111.webp',
-    edition: 'ナゾトキマーケット2026',
-    url: 'https://www.scrapmagazine.com/s/nazomarket/product/product.html?pno=p150',
+    status: '出展終了',
+    summary: '「+1」をテーマに、「告白」「１との遭遇」「カイフウ」の3作品を収録した持ち帰り謎。',
+    history: [
+      {
+        date: '2026.11',
+        edition: 'ナゾトキマーケット2026',
+        facts: {
+          開催日: '2026年11月7日・8日',
+          会場: '東京ドームシティ プリズムホール',
+          販売価格: '3,000円',
+          必要なもの: 'インターネットに接続できる端末',
+          注意事項: '色の識別が必要な謎があります。「告白」「カイフウ」はレーベルブラックです。',
+        },
+        links: [
+          {
+            label: '出展商品の紹介',
+            url: 'https://www.scrapmagazine.com/s/nazomarket/product/product.html?pno=p150',
+          },
+        ],
+      },
+    ],
   },
   {
-    date: '2026.09',
-    format: 'ホール公演',
+    id: 'alchemy-academy',
     title: 'アルケミーアカデミー',
+    format: 'ホール公演',
     image: '/works/archive/alchemy-academy.webp',
-    edition: '東京',
-    url: 'https://escape.id/Clockrow-org/e-AmyAmy/',
+    status: '開催終了',
+    summary: '錬成術の専門学校の入学試験に挑む。錬成を使ったパズルを解き、合格を目指そう。',
+    history: [
+      {
+        date: '2026.09',
+        edition: '東京',
+        facts: {
+          開催日: '2026年9月5日・6日',
+          開演時間: '両日 10:00／13:00／16:30／19:30',
+          会場: 'よだかのレコード ドラマチック謎解きゲーム1号店 -CLASSIC-',
+          プレイ人数: '1〜3人',
+          所要時間: '約120分',
+        },
+        links: [{ label: '東京公演の記録', url: 'https://escape.id/Clockrow-org/e-AmyAmy/' }],
+      },
+    ],
   },
   {
-    date: '2026.03',
-    format: 'ルーム公演',
+    id: 'incident',
     title: 'INCIDENT',
+    format: 'ルーム公演',
     image: '/works/archive/incident.webp',
-    edition: '謎キャン2026',
-    url: 'https://nazocam2026.studio.site/content/incident',
+    status: '開催終了',
+    summary: '研究室を最後に姿を消した友人。研究室に残された装置を使って、友人を救い出そう。',
+    history: [
+      {
+        date: '2026.03',
+        edition: '謎キャン2026',
+        facts: {
+          開催日: '2026年3月14日・15日',
+          開演時間: '両日 10:10／12:05／14:00／15:55／17:50',
+          会場: '東京・蔵前 街ハック！本社 2階213',
+          プレイ人数: '1〜4人',
+          所要時間: '90分',
+        },
+        links: [
+          {
+            label: '謎キャン2026の公演情報',
+            url: 'https://escape.id/nazocam2026-org/e-C-lock-row/',
+          },
+          {
+            label: '謎キャン2026の作品紹介',
+            url: 'https://nazocam2026.studio.site/content/incident',
+          },
+        ],
+      },
+    ],
   },
   {
-    date: '2026.03',
-    format: 'カフェ公演',
+    id: 'materialize-mystery',
     title: 'Materialize Mystery',
+    format: 'カフェ公演',
     image: '/logo.png',
-    edition: '彩燕祭2026',
-    url: 'https://fes.isct-se-students.jp/lajoc00pu6',
+    status: '開催終了',
+    summary: '謎の答えが実体化する装置を使い、自分たちのペースで謎を解き進めるカフェ型公演。',
+    history: [
+      {
+        date: '2026.03',
+        edition: '彩燕祭2026',
+        facts: {
+          開催日時: '2026年3月8日 9:30〜18:00',
+          会場: '東京科学大学 大岡山キャンパス 西9号館3階325号室',
+          プレイ人数: '1卓4人まで',
+          制限時間: 'なし',
+          ヒント: 'スマートフォンのLINEで確認できます。',
+        },
+        links: [
+          { label: '彩燕祭2026の企画紹介', url: 'https://fes.isct-se-students.jp/lajoc00pu6' },
+        ],
+      },
+    ],
   },
   {
-    date: '2025.12',
-    format: 'ホール公演',
+    id: '2',
     title: '2',
-    image: '/works/archive/2.webp',
-    edition: '東京',
-    url: 'https://escape.id/Clockrow-org/e-url-wo-atenaidene22222/',
-  },
-  {
-    date: '2025.12',
     format: 'ホール公演',
+    image: '/works/archive/2.webp',
+    status: '開催終了',
+    summary:
+      'ありふれた謎解き公演に見えた会場で、告げられたのは第2ステップから始めるというルール。',
+    history: [
+      {
+        date: '2025.12',
+        edition: '東京',
+        facts: {
+          開催期間: '2025年12月24日〜28日',
+          開演時間: '24〜26日 19:30／27・28日 10:00・13:00・16:00・19:00',
+          会場: 'よだかのレコード ドラマチック謎解きゲーム1号店 -CLASSIC-',
+          プレイ人数: '1〜4人',
+          所要時間: '約120分',
+          レーベル: 'ブラック',
+        },
+        links: [
+          {
+            label: '東京公演の記録',
+            url: 'https://escape.id/Clockrow-org/e-url-wo-atenaidene22222/',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'printf',
     title: 'printf',
+    format: 'ホール公演',
     image: '/works/archive/printf.webp',
-    edition: '東京最宴祭２',
-    url: 'https://sites.google.com/view/t-saien2/%E5%85%AC%E6%BC%94%E8%A9%B3%E7%B4%B0#h.yi2cwnkukj3g',
+    status: '開催終了',
+    summary: 'まだ印刷されていない問題を掲げた、チームで謎を解きながら物語を進める公演。',
+    history: [
+      {
+        date: '2025.12',
+        edition: '東京最宴祭２',
+        facts: {
+          開催日: '2025年12月20日・21日',
+          会場: '東京・蔵前 街ハック！本社',
+          プレイ人数: '1チーム6人',
+          所要時間: '120分',
+          公演料金: '1人3,300円',
+        },
+        links: [
+          {
+            label: '東京最宴祭２の公演詳細',
+            url: 'https://sites.google.com/view/t-saien2/%E5%85%AC%E6%BC%94%E8%A9%B3%E7%B4%B0#h.yi2cwnkukj3g',
+          },
+        ],
+      },
+    ],
   },
   {
-    date: '2025.11',
-    format: '周遊',
+    id: 'dr-palette',
     title: 'Dr.パレットと謎の薬',
+    format: '周遊',
     image: '/logo.png',
-    edition: '工大祭2025',
-    url: 'https://2025.koudaisai.jp/events/?plan=J-016',
+    status: '開催終了',
+    summary: '工大祭実行委員会と共同制作した、大岡山キャンパスを巡る謎解き。',
+    history: [
+      {
+        date: '2025.11',
+        edition: '工大祭2025',
+        facts: {
+          開催日: '2025年11月2日',
+          会場: '東京科学大学 大岡山キャンパス 学内各所',
+          共同企画: '工大祭実行委員会 × C-lock-row',
+        },
+        links: [
+          { label: '工大祭2025の企画紹介', url: 'https://2025.koudaisai.jp/events/?plan=J-016' },
+          {
+            label: '東京科学大学の工大祭2025案内',
+            url: 'https://www.isct.ac.jp/ja/news/kdvas16mem4o',
+          },
+        ],
+      },
+    ],
   },
   {
-    date: '2025.10',
-    format: '街歩き',
+    id: 'tobimachi-2025',
     title: '飛びまち2025',
+    format: '街歩き',
     image: '/works/archive/tobimachi-2025.webp',
-    edition: '大岡山',
-    url: 'https://note.com/oooshirumachi/n/ne2085e0e35ae',
+    status: '開催終了',
+    summary: '会場で受け取った冊子を片手に大岡山を歩く、第3回の街歩き謎解き。',
+    history: [
+      {
+        date: '2025.10',
+        edition: '大岡山',
+        facts: {
+          開催期間: '2025年10月27日〜11月2日',
+          会場: '大岡山商店街（冊子配布：Dショップチェーン 大岡山店）',
+          所要時間: '1〜2時間',
+          プレイ人数: '1人から',
+          主催: 'おおお知るまちプロジェクト',
+        },
+        links: [
+          {
+            label: '飛びまち2025の開催報告',
+            url: 'https://note.com/oooshirumachi/n/ne2085e0e35ae',
+          },
+          {
+            label: '飛びまち2025の企画紹介',
+            url: 'https://note.com/oooshirumachi/n/na92a1df50ec9',
+          },
+        ],
+      },
+    ],
   },
   {
-    date: '2025.05',
-    format: 'ルーム公演',
+    id: 'top-spot',
     title: 'TOP SPOT',
-    image: '/works/archive/top-spot.webp',
-    edition: '謎解きフェスタ',
-    url: 'https://escape.id/nazotokifesta-org/e-topspot/',
-  },
-  {
-    date: '2025.03',
     format: 'ルーム公演',
-    title: 'TOP SPOT',
     image: '/works/archive/top-spot.webp',
-    edition: '謎キャン2025',
-    url: 'https://ivory965016.studio.site/contents/top_spot',
+    status: '開催終了',
+    summary: 'C-lock-rowのレーベルブラックによる、高難度の謎に挑むルーム公演。',
+    history: [
+      {
+        date: '2025.05',
+        edition: '謎解きフェスタ',
+        facts: {
+          開催日: '2025年5月3日・4日',
+          会場: '東京・品川 タカラッシュ本社',
+          プレイ人数: '3〜4人',
+          所要時間: '60分（説明等を含む）',
+          料金: '1人2,000円（税込）',
+        },
+        links: [
+          {
+            label: '謎解きフェスタの公演情報',
+            url: 'https://escape.id/nazotokifesta-org/e-topspot/',
+          },
+          {
+            label: 'タカラッシュの開催案内',
+            url: 'https://huntersvillage.jp/quest/nazofesta-takarush18',
+          },
+        ],
+      },
+      {
+        date: '2025.03',
+        edition: '謎キャン2025',
+        facts: {
+          開催日: '2025年3月15日・16日',
+          会場: '東京・蔵前 街ハック！本社 2階218',
+          プレイ人数: '2〜4人',
+          所要時間: '50分',
+          料金: '1人2,000円',
+        },
+        links: [
+          {
+            label: '謎キャン2025の作品紹介',
+            url: 'https://ivory965016.studio.site/contents/top_spot',
+          },
+          {
+            label: '謎キャン2025の公演情報',
+            url: 'https://escape.id/nazocam2025-org/e-Clockrow_218/',
+          },
+        ],
+      },
+    ],
   },
   {
-    date: '2025.03',
-    format: '展示',
-    title: 'みえる謎展',
-    image: '/works/archive/mieru-nazocam.webp',
-    edition: '謎キャン2025',
-    url: 'https://ivory965016.studio.site/contents/mieru_nazoten',
-  },
-  {
-    date: '2024.10',
-    format: '街歩き',
+    id: 'tobimachi-2024',
     title: '飛びまち2024',
-    image: '/works/archive/tobimachi-2024.webp',
-    edition: '大岡山',
-    url: 'https://note.com/oooshirumachi/n/n3e6cebf972dc',
-  },
-  {
-    date: '2024.01',
-    format: '公演',
-    title: 'リミットアンサー',
-    image: '/works/archive/limit-answer.webp',
-    edition: '謎解きフェスタ',
-    url: 'https://huntersvillage.jp/quest/nazofesta-takarush8',
-  },
-  {
-    date: '2023.11',
-    format: '公演',
-    title: 'シロタ博士とホーミー・カラッツ方程式',
-    image: '/works/archive/shirota.webp',
-    edition: 'ナゾガク2023',
-    url: 'https://sites.google.com/view/nazogaku2023/%E5%87%BA%E5%B1%95%E5%9B%A3%E4%BD%93%E6%83%85%E5%A0%B1%E9%83%A8%E5%B1%8B%E8%B2%B8%E3%81%97',
-  },
-  {
-    date: '2023.10',
     format: '街歩き',
-    title: '飛びまち2023',
-    image: '/works/archive/tobimachi-2023.webp',
-    edition: '大岡山',
-    url: 'https://note.com/oooshirumachi/n/n1b744ab7a542',
+    image: '/works/archive/tobimachi-2024.webp',
+    status: '開催終了',
+    summary: '大岡山の街と「飛びまち」の会場を使った、2024年の街歩き謎解き。',
+    history: [
+      {
+        date: '2024.10',
+        edition: '大岡山',
+        facts: {
+          開催期間: '2024年10月21日〜27日',
+          会場: '大岡山商店街（冊子配布：Dショップチェーン 大岡山店）',
+          所要時間: '1〜2時間',
+          プレイ人数: '1人から',
+          主催: 'おおお知るまちプロジェクト',
+        },
+        links: [
+          {
+            label: '飛びまち2024の開催報告',
+            url: 'https://note.com/oooshirumachi/n/n3e6cebf972dc',
+          },
+          {
+            label: '飛びまち2024の企画紹介',
+            url: 'https://note.com/oooshirumachi/n/n190c6d1386d7',
+          },
+        ],
+      },
+    ],
   },
   {
-    date: '2017.02',
-    format: 'ルーム公演',
-    title: 'Connect',
-    image: '/works/archive/connect.webp',
-    edition: '東京・小川町',
-    url: 'https://www.anothervision.tokyo/contents/details/connect',
+    id: 'limit-answer',
+    title: 'リミットアンサー',
+    format: '公演',
+    image: '/works/archive/limit-answer.webp',
+    status: '開催終了',
+    summary: 'テレビ番組の収録を訪れたあなたが、解答に制限のある謎解きに挑む。',
+    history: [
+      {
+        date: '2024.01',
+        edition: '謎解きフェスタ',
+        facts: {
+          開催日: '2024年1月13日・14日',
+          会場: '東京・品川 タカラッシュ本社',
+          プレイ人数: '2〜6人',
+          所要時間: '60分（説明20分を含む）',
+          料金: '1人2,400円（税込）',
+        },
+        links: [
+          {
+            label: '謎解きフェスタの公演詳細',
+            url: 'https://huntersvillage.jp/quest/nazofesta-takarush8',
+          },
+        ],
+      },
+    ],
   },
+  {
+    id: 'shirota',
+    title: 'シロタ博士とホーミー・カラッツ方程式',
+    format: '公演',
+    image: '/works/archive/shirota.webp',
+    status: '開催終了',
+    summary: 'シロタ博士の発明品がもたらす、不思議なパズルに挑む謎解き公演。',
+    history: [
+      {
+        date: '2023.11',
+        edition: 'ナゾガク2023',
+        facts: {
+          開催日: '2023年11月4日・5日',
+          会場: '埼玉・みずほ台井上病院スタジオ 3-K 中病室',
+          プレイ人数: '1〜3人（個人戦）',
+          プレイ時間: '10分／20分',
+          料金: '1人1,500円／2人2,400円／3人3,000円',
+        },
+        links: [
+          {
+            label: 'ナゾガク2023の出展情報',
+            url: 'https://sites.google.com/view/nazogaku2023/%E5%87%BA%E5%B1%95%E5%9B%A3%E4%BD%93%E6%83%85%E5%A0%B1%E9%83%A8%E5%B1%8B%E8%B2%B8%E3%81%97#h.hok9z8p63nwi',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'tobimachi-2023',
+    title: '飛びまち2023',
+    format: '街歩き',
+    image: '/works/archive/tobimachi-2023.webp',
+    status: '開催終了',
+    summary: '大岡山で寄り道を楽しみながら、街を舞台にした謎に挑む。',
+    history: [
+      {
+        date: '2023.10',
+        edition: '大岡山',
+        facts: {
+          開催期間: '2023年10月23日〜29日',
+          会場: '大岡山（受付：Dショップチェーン 大岡山店）',
+          主催: 'おおお知るまちプロジェクト',
+        },
+        links: [
+          {
+            label: '飛びまち2023の開催報告',
+            url: 'https://note.com/oooshirumachi/n/n1b744ab7a542',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'connect',
+    title: 'Connect',
+    format: 'ルーム公演',
+    image: '/works/archive/connect.webp',
+    status: '開催終了',
+    summary:
+      '少年の失われた記憶をたどる「追憶」と、世界の終焉に立ち向かう「終焉」。2つのルーム公演を巡るコラボ企画。',
+    history: [
+      {
+        date: '2017.02',
+        edition: '東京・小川町',
+        facts: {
+          開催期間: '2017年2月18日〜26日',
+          会場: 'あすか会議室小川町会議室',
+          共同制作: 'AnotherVision × kiki × C-lock-row',
+        },
+        links: [
+          {
+            label: 'AnotherVisionの公演記録',
+            url: 'https://anothervision.tokyo/contents/details/connect',
+          },
+        ],
+      },
+    ],
+  },
+]
+
+export const works: Work[] = [
+  performance,
+  ...atHome,
+  ...pastWorks,
+  ...archivedWorks.map((work) => ({ ...work, date: work.history[0].date, facts: {}, links: [] })),
 ]

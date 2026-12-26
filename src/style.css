@@ -174,7 +174,8 @@ h2 {
   background: var(--yellow);
   padding: 3px 8px;
 }
-h3 {
+h3,
+.works-list .entry-title {
   font-weight: 650;
   margin-top: 7px;
   font-size: clamp(16px, 1.35vw, 19px);
@@ -263,7 +264,7 @@ dt {
   gap: 36px;
 }
 .minimal .tagline,
-.minimal .entry .poster {
+.minimal #works .entry .poster {
   display: none;
 }
 .minimal .wordmark,
@@ -276,18 +277,18 @@ dt {
 .minimal h2 {
   font-size: 21px;
 }
-.minimal h2 span {
+.minimal h2:not(.entry-title) span {
   border-left: 4px solid var(--blue);
   padding-left: 12px;
 }
 .minimal #contact h2 span {
   border-color: var(--yellow);
 }
-.minimal .entry,
-.sidebar .entry {
+.minimal #works .entry,
+.sidebar #works .entry {
   align-items: center;
 }
-.minimal .caption {
+.minimal #works .caption {
   display: flex;
   align-items: center;
   gap: 44px;
@@ -302,8 +303,8 @@ dt {
   margin: 0;
   font-size: 17px;
 }
-.minimal .entry + .entry,
-.sidebar .entry + .entry {
+.minimal #works .entry + .entry,
+.sidebar #works .entry + .entry {
   margin-top: 24px;
   border-top: 1px solid var(--line);
   padding-top: 24px;
@@ -340,11 +341,11 @@ dt {
   width: 80%;
   max-width: 900px;
 }
-.sidebar .entry {
+.sidebar #works .entry {
   grid-template-columns: 31% 1fr auto;
   gap: 4%;
 }
-.sidebar .entry .poster {
+.sidebar #works .entry .poster {
   grid-column: auto;
 }
 .sidebar #works section {
@@ -366,7 +367,7 @@ dt {
   .minimal nav {
     gap: 22px;
   }
-  .minimal .caption {
+  .minimal #works .caption {
     gap: 16px;
   }
   .sidebar header {
@@ -508,7 +509,7 @@ dt {
   .entry {
     row-gap: 12px;
   }
-  .minimal .caption {
+  .minimal #works .caption {
     display: block;
   }
   .minimal h3 {
@@ -521,11 +522,11 @@ dt {
   .sidebar .metadata {
     font-size: 11px;
   }
-  .sidebar .entry {
+  .sidebar #works .entry {
     grid-template-columns: 30% 1fr 14px;
     gap: 3%;
   }
-  .sidebar .entry + .entry {
+  .sidebar #works .entry + .entry {
     padding-top: 18px;
     margin-top: 18px;
   }

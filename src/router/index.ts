@@ -1,12 +1,23 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import HomePage from '../HomePage.vue'
 import WorkDetail from '../WorkDetail.vue'
+import WorksPage from '../WorksPage.vue'
 import { works } from '../works'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     { path: '/', name: 'home', component: HomePage },
+    {
+      path: '/works',
+      name: 'works',
+      component: WorksPage,
+      meta: {
+        title: '作品一覧',
+        description:
+          'C-lock-rowの謎解き作品一覧。公演、展示、街歩き、Web謎、持ち帰り謎を紹介します。',
+      },
+    },
     ...works.map((work) => ({
       path: '/works/' + work.id,
       component: WorkDetail,
