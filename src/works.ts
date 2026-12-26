@@ -1,3 +1,17 @@
+export const workCategoryByFormat = {
+  展示: '展示・公演',
+  ホール公演: '展示・公演',
+  ルーム公演: '展示・公演',
+  カフェ公演: '展示・公演',
+  公演: '展示・公演',
+  周遊: '周遊・街歩き',
+  街歩き: '周遊・街歩き',
+  Web謎: 'Web謎',
+  持ち帰り謎: '持ち帰り謎',
+} as const
+
+export type WorkCategory = (typeof workCategoryByFormat)[keyof typeof workCategoryByFormat]
+
 interface WorkAppearance {
   date: string
   edition: string
@@ -9,7 +23,7 @@ interface WorkAppearance {
 export interface Work {
   id: string
   title: string
-  format: string
+  format: keyof typeof workCategoryByFormat
   date: string
   status: '開催終了' | '出展終了' | '開催予定' | '開催中' | '公開中' | '販売中' | '通販'
   image: string

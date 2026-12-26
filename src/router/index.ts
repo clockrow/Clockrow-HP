@@ -1,7 +1,9 @@
+import { nextTick } from 'vue'
 import { createRouter, createWebHistory } from 'vue-router'
 import HomePage from '../HomePage.vue'
 import WorkDetail from '../WorkDetail.vue'
 import WorksPage from '../WorksPage.vue'
+import { selectedWorkCategories } from '../workFilters'
 import { works } from '../works'
 
 const router = createRouter({
@@ -22,11 +24,24 @@ const router = createRouter({
       path: '/works/' + work.id,
       component: WorkDetail,
       props: { work },
-      meta: { title: work.title, description: work.summary },
+      meta: { title: work.title, description: work.summary, workId: work.id },
     })),
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
-  scrollBehavior(to, from, saved) {
+  async scrollBehavior(to, from, saved) {
+    // 同じ一覧内の移動、詳細からの履歴移動、該当カードへのリンクでは絞り込みを維持する。
+    const withinWorks = to.name === 'works' && from.name === 'works' && (to.hash || saved)
+    const returningFromDetail =
+      to.name === 'works' && from.meta.workId && (saved || to.hash === '#work-' + from.meta.workId)
+    if (
+      !to.meta.workId &&
+      !withinWorks &&
+      !returningFromDetail &&
+      selectedWorkCategories.value.length
+    ) {
+      selectedWorkCategories.value = []
+      await nextTick()
+    }
     if (saved) return saved
     if (to.hash) return { el: to.hash }
     return { top: 0 }
