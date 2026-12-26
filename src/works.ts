@@ -1,3 +1,6 @@
+import { additionalWorks } from './catalog/additions.ts'
+import { withHistory } from './catalog/appearances.ts'
+
 export const workCategoryByFormat = {
   展示: '展示・公演',
   ホール公演: '展示・公演',
@@ -7,12 +10,14 @@ export const workCategoryByFormat = {
   周遊: '周遊・街歩き',
   街歩き: '周遊・街歩き',
   Web謎: 'Web謎',
+  LINE謎: 'Web謎',
+  SNS謎: 'Web謎',
   持ち帰り謎: '持ち帰り謎',
 } as const
 
 export type WorkCategory = (typeof workCategoryByFormat)[keyof typeof workCategoryByFormat]
 
-interface WorkAppearance {
+export interface WorkAppearance {
   // 開催回の初日。日まで確認できない場合は年月を使う。
   date: string
   edition: string
@@ -27,7 +32,16 @@ export interface Work {
   format: keyof typeof workCategoryByFormat
   // 直近の開催回の初日、または公開日・販売開始日。
   date: string
-  status: '開催終了' | '出展終了' | '開催予定' | '開催中' | '公開中' | '販売中' | '通販'
+  status:
+    | '開催終了'
+    | '出展終了'
+    | '開催予定'
+    | '開催中'
+    | '公開中'
+    | '販売中'
+    | '通販'
+    | '公開記録'
+    | '販売記録'
   image: string
   cardImage?: string
   summary: string
@@ -714,4 +728,5 @@ export const works: Work[] = [
   ...atHome,
   ...pastWorks,
   ...archivedWorks.map((work) => ({ ...work, date: work.history[0].date, facts: {}, links: [] })),
-]
+  ...additionalWorks,
+].map(withHistory)
