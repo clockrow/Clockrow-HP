@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { atHome, performance } from './works'
 import WorkPoster from './WorkPoster.vue'
+
+defineProps<{ showLineup: boolean }>()
 </script>
 
 <template>
-  <section id="performance">
+  <section v-if="showLineup" id="performance">
     <h2>今後の公演</h2>
     <RouterLink class="feature" :to="{ path: '/works/' + performance.id, query: $route.query }">
       <WorkPoster :work="performance" featured />
@@ -24,7 +26,12 @@ import WorkPoster from './WorkPoster.vue'
       </div>
     </RouterLink>
   </section>
-  <section id="home-play">
+  <div id="archive" class="works-link-row">
+    <RouterLink class="works-link" :to="{ path: '/works', query: $route.query }">
+      これまでの作品を見る <span aria-hidden="true">→</span>
+    </RouterLink>
+  </div>
+  <section v-if="showLineup" id="home-play">
     <h2>自宅で遊べる作品</h2>
     <div class="home-grid">
       <RouterLink

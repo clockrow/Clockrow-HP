@@ -2,9 +2,7 @@
 import PuzzleHero from './PuzzleHero.vue'
 import { computed } from 'vue'
 import { useDesign } from './design'
-import { pastWorks } from './works'
 import MonoLineup from './MonoLineup.vue'
-import WorkCard from './WorkCard.vue'
 
 const design = useDesign()
 const mono = computed(() => design.value === 'mono')
@@ -15,18 +13,7 @@ const social = 'https://x.com/C_lock_row'
   <PuzzleHero v-if="mono" />
   <h1 v-else class="sr-only">C-lock-row｜東京科学大学 謎解き制作集団</h1>
   <div id="works">
-    <MonoLineup v-if="mono" />
-    <section id="archive">
-      <h2>
-        <span>これまでの作品</span>
-      </h2>
-      <div class="entries">
-        <WorkCard v-for="work in pastWorks" :key="work.id" :work="work" :show-summary="mono" />
-      </div>
-      <RouterLink class="works-link" :to="{ path: '/works', query: $route.query }">
-        これまでの作品を見る <span aria-hidden="true">→</span>
-      </RouterLink>
-    </section>
+    <MonoLineup :show-lineup="mono" />
   </div>
   <section id="about">
     <h2><span>団体紹介</span></h2>

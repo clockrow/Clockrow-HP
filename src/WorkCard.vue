@@ -2,12 +2,12 @@
 import WorkPoster from './WorkPoster.vue'
 import type { Work } from './works'
 
-defineProps<{ work: Work; inList?: boolean; showSummary?: boolean }>()
+defineProps<{ work: Work }>()
 </script>
 
 <template>
   <RouterLink
-    :id="inList ? 'work-' + work.id : undefined"
+    :id="'work-' + work.id"
     :to="{ path: '/works/' + work.id, query: $route.query }"
     class="entry"
   >
@@ -17,12 +17,12 @@ defineProps<{ work: Work; inList?: boolean; showSummary?: boolean }>()
         <time :datetime="work.date.replace('.', '-')">{{ work.date }}</time>
         <span>{{ work.format }}</span>
       </div>
-      <component :is="inList ? 'h2' : 'h3'" class="entry-title">
+      <h2 class="entry-title">
         <span v-for="part in work.title.split(/(?=〜[^〜])/)" :key="part" class="title-part">{{
           part
         }}</span>
-      </component>
-      <p v-if="inList || showSummary">{{ work.summary }}</p>
+      </h2>
+      <p>{{ work.summary }}</p>
     </div>
     <svg
       viewBox="0 0 20 20"

@@ -132,7 +132,6 @@
   color: var(--ink);
   background: var(--paper);
 }
-.mono #works .entry .poster,
 .works-list .entry .poster {
   aspect-ratio: 1 / 1;
   background: #f6f6f5;
@@ -376,9 +375,6 @@
 .mono #about p + p {
   margin-top: 12px;
 }
-:is(.mono #archive, .works-list) .entry-title {
-  text-wrap: balance;
-}
 :is(.mono, .works-list) .entry .metadata {
   flex-wrap: wrap;
   row-gap: 6px;
@@ -387,11 +383,14 @@
 .spoilers summary {
   cursor: pointer;
 }
+.works-link-row {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
 .works-link {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 32px;
   padding: 15px 20px;
   background: #f4f5f5;
   font-size: 15px;
@@ -418,6 +417,7 @@
   display: block;
   margin: 7px 0 0;
   letter-spacing: inherit;
+  text-wrap: balance;
 }
 .works-list .entry-title::before {
   content: none;

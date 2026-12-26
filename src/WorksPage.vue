@@ -10,7 +10,7 @@ const sortedWorks = [...works].sort((a, b) => b.date.localeCompare(a.date))
   <div class="works-list">
     <h1>作品一覧</h1>
     <div class="entries">
-      <WorkCard v-for="work in sortedWorks" :key="work.id" :work="work" in-list />
+      <WorkCard v-for="work in sortedWorks" :key="work.id" :work="work" />
     </div>
   </div>
 </template>
