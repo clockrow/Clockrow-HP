@@ -61,8 +61,6 @@
 }
 .mono .intro-actions {
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
   margin-top: 26px;
 }
 .mono .intro a {
@@ -75,10 +73,6 @@
   padding: 14px 22px;
   font-size: 16px;
   font-weight: 650;
-}
-.mono .intro a + a {
-  background: transparent;
-  color: var(--ink);
 }
 .mono .intro a span {
   line-height: 1;
@@ -136,10 +130,6 @@
   aspect-ratio: 1 / 1;
   background: #f6f6f5;
   border-radius: 0;
-}
-.mono #works .home-item .poster {
-  aspect-ratio: 3 / 2;
-  background: #f6f6f5;
 }
 .mono #works .feature .poster {
   aspect-ratio: 1200 / 630;
@@ -263,13 +253,8 @@
     margin: 3vw 0 8vw;
   }
 
-  .mono .intro-actions {
-    gap: 10px;
-  }
   .mono .intro a {
-    padding: 12px 0;
-    flex: 1;
-    justify-content: center;
+    padding: 12px 16px;
     gap: 12px;
   }
   .mono .intro p {
@@ -342,34 +327,12 @@
   font-size: 15px;
   font-weight: 600;
 }
-.mono .feature-link span,
-.mono .home-item h3 span {
+.mono .feature-link span {
   font-weight: 400;
   font-size: 20px;
   line-height: 1;
 }
-.mono .home-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 28px 2.6%;
-}
-.mono .home-item h3 {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.mono .home-item .caption {
-  margin-top: 14px;
-}
-.mono .home-item .caption p {
-  margin-top: 4px;
-  font-size: 13px;
-}
-.mono #home-play .out {
-  margin-top: 28px;
-}
-.mono .feature:hover .poster,
-.mono .home-item:hover .poster {
+.mono .feature:hover .poster {
   opacity: 0.88;
 }
 .mono #about p + p {
@@ -445,10 +408,6 @@
   font-size: 14px;
 }
 @media (max-width: 960px) {
-  .mono .home-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 4%;
-  }
   .mono .feature {
     grid-template-columns: 45% 1fr;
     gap: 4%;
@@ -495,34 +454,9 @@
   }
 }
 @media (max-width: 590px) {
-  .mono .home-grid {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-  .mono .home-item {
-    display: grid;
-    grid-template-columns: 34% 1fr;
-    gap: 4%;
-    align-items: center;
-  }
-  .mono .home-item .caption {
-    margin: 0;
-  }
-  .mono .home-item .caption p {
-    font-size: 12px;
-    letter-spacing: 0;
-  }
-  .mono .home-item + .home-item {
-    margin-top: 18px;
-    padding-top: 18px;
-    border-top: 1px solid var(--line);
-  }
   .works-link {
     font-size: 14px;
     padding: 14px;
-  }
-  .mono #home-play .out {
-    gap: 12px 20px;
   }
 }
 
@@ -550,9 +484,6 @@
 .mono .detail dl div {
   column-gap: 8px;
 }
-.mono .guide {
-  display: inline-block;
-}
 :is(.mono, .works-list) .title-part {
   display: inline-block;
   max-width: 100%;
@@ -568,9 +499,6 @@
   }
 }
 @media (max-width: 360px) {
-  .mono .home-item {
-    grid-template-columns: 32% 1fr;
-  }
   .mono .detail dl div {
     grid-template-columns: 6em 1fr;
   }

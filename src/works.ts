@@ -58,11 +58,10 @@ export const performance: Work = {
   ],
 }
 
-export const atHome: (Work & { guide: string })[] = [
+const atHome: Work[] = [
   {
     id: 'unidentified',
     image: '/works/unidentified.webp',
-    guide: '難易度 7/10',
     title: '正体不明',
     format: 'Web謎',
     date: '2022.04',
@@ -87,7 +86,6 @@ export const atHome: (Work & { guide: string })[] = [
   {
     id: 'comaze',
     image: '/works/comaze.webp',
-    guide: '難易度 10/10',
     title: 'CoMaze',
     format: 'Web謎',
     date: '2022.05',
@@ -108,7 +106,6 @@ export const atHome: (Work & { guide: string })[] = [
   {
     id: 'colorful',
     image: '/works/colorful.webp',
-    guide: 'PC推奨',
     title: 'カラフル',
     format: 'Web謎',
     date: '2025.12',
@@ -133,7 +130,6 @@ export const atHome: (Work & { guide: string })[] = [
   {
     id: 'tenbai',
     image: '/works/tenbai.webp',
-    guide: '配送商品',
     title: '転売注意',
     format: '持ち帰り謎',
     date: '2023.10',

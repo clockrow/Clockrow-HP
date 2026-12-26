@@ -27,9 +27,6 @@ for (let z = 0; z < 3; z++) {
         <RouterLink :to="{ query: $route.query, hash: '#performance' }"
           >今後の公演<span aria-hidden="true">↓</span></RouterLink
         >
-        <RouterLink :to="{ query: $route.query, hash: '#home-play' }"
-          >自宅で遊ぶ<span aria-hidden="true">↓</span></RouterLink
-        >
       </div>
     </div>
     <svg viewBox="0 0 420 360" aria-hidden="true">
