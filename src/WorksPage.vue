@@ -20,10 +20,9 @@ const visibleWorks = computed(() =>
 
 function toggleCategory(category: WorkCategory) {
   const selected = selectedWorkCategories.value
-  const next = selected.includes(category)
+  selectedWorkCategories.value = selected.includes(category)
     ? selected.filter((item) => item !== category)
     : [...selected, category]
-  selectedWorkCategories.value = next.length === categories.length ? [] : next
 }
 </script>
 
