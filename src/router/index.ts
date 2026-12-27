@@ -17,7 +17,7 @@ const router = createRouter({
       meta: {
         title: '作品一覧',
         description:
-          'C-lock-rowの謎解き作品一覧。公演、展示、街歩き、Web謎、持ち帰り謎を紹介します。',
+          'C-lock-rowの謎解き作品一覧。公演、展示、街歩き、Web謎、持ち帰り謎を紹介します。 (仮)',
       },
     },
     ...works.map((work) => ({
@@ -52,7 +52,7 @@ const defaultTitle = document.title
 const description = document.querySelector<HTMLMetaElement>('meta[name="description"]')!
 const defaultDescription = description.content
 router.afterEach(({ meta }) => {
-  document.title = meta.title ? meta.title + '｜C-lock-row' : defaultTitle
+  document.title = meta.title ? meta.title + '｜C-lock-row (仮)' : defaultTitle
   description.content = String(meta.description ?? defaultDescription)
   document.querySelector<HTMLMetaElement>('meta[property="og:title"]')!.content = document.title
 })

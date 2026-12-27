@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import WorkPoster from './WorkPoster.vue'
-import { formatWorkMonth, type Work } from './works'
+import { formatWorkMonth, formatWorkTitle, type Work } from './works'
 
 defineProps<{ work: Work; date: string }>()
 </script>
@@ -18,9 +18,12 @@ defineProps<{ work: Work; date: string }>()
         <span>{{ work.format }}</span>
       </div>
       <h2 class="entry-title">
-        <span v-for="part in work.title.split(/(?=〜[^〜])/)" :key="part" class="title-part">{{
-          part
-        }}</span>
+        <span
+          v-for="part in formatWorkTitle(work).split(/(?=〜[^〜])/)"
+          :key="part"
+          class="title-part"
+          >{{ part }}</span
+        >
       </h2>
       <p>{{ work.summary }}</p>
     </div>

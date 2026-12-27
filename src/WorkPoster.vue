@@ -11,8 +11,8 @@ defineProps<{ work: Work; detail?: boolean; featured?: boolean }>()
     :alt="
       detail
         ? work.image === '/logo.png'
-          ? 'C-lock-rowのロゴ'
-          : work.title + 'のメインビジュアル'
+          ? 'C-lock-rowのロゴ (仮)'
+          : work.title + 'のメインビジュアル (仮)'
         : ''
     "
     :loading="detail || featured ? 'eager' : 'lazy'"

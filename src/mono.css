@@ -30,8 +30,14 @@
   display: none;
 }
 .mono nav {
-  gap: 34px;
+  gap: clamp(18px, 12vw - 78px, 34px);
   font-size: 14px;
+}
+.mono :is(p, dd, .out a, .schedule) {
+  text-wrap: pretty;
+}
+.mono .intro p {
+  text-wrap: balance;
 }
 .mono .intro {
   display: grid;
@@ -47,6 +53,11 @@
   line-height: 1.25;
   letter-spacing: 0.04em;
   font-weight: 850;
+}
+.mono .intro h1 small {
+  font-size: 0.4em;
+  letter-spacing: normal;
+  white-space: nowrap;
 }
 .mono .intro h1 span {
   background: linear-gradient(transparent 77%, var(--yellow) 77% 95%, transparent 95%);
@@ -252,7 +263,7 @@
     width: 27%;
   }
   .mono .intro h1 {
-    font-size: 9vw;
+    font-size: 7.5vw;
     margin: 3vw 0 8vw;
   }
 
