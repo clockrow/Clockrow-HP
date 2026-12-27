@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs'
 import { test } from 'node:test'
 import { additionalWorks } from '../src/catalog/additions.ts'
 import { additionalHistory, withHistory } from '../src/catalog/appearances.ts'
-import { performance, workCategoryByFormat, works } from '../src/works.ts'
+import { formatWorkTitle, performance, workCategoryByFormat, works } from '../src/works.ts'
 
 const byId = new Map(works.map((work) => [work.id, work]))
 
@@ -83,4 +83,18 @@ test('再販を加えても通販開始日と注文先は変わらない', () =>
   assert.equal(kit.history.at(-1).date, kit.date)
   assert.equal(kit.history[0].date, '2026-11-07')
   assert.ok(kit.links.some((link) => link.primary && link.url.includes('booth.pm')))
+})
+
+test('仮の表示名を作品名や履歴の照合キーに混ぜない', () => {
+  const work = byId.get('cargo')
+  assert.equal(formatWorkTitle(work), 'CARGO')
+  assert.equal(formatWorkTitle({ ...work, titleIsDraft: true }), 'CARGO (仮)')
+  for (const item of works) {
+    assert.doesNotMatch(item.title, /\(仮\)/)
+    assert.doesNotMatch(item.status, /\(仮\)/)
+    for (const event of item.history ?? []) assert.doesNotMatch(event.edition, /\(仮\)/)
+    for (const entry of [item, ...(item.history ?? [])]) {
+      if (entry.facts?.ハッシュタグ) assert.doesNotMatch(entry.facts.ハッシュタグ, /\(仮\)/)
+    }
+  }
 })

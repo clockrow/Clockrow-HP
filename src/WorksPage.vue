@@ -9,6 +9,10 @@ const sortedWorks = works
   .map((work) => ({ work, date: work.history?.at(-1)?.date ?? work.date }))
   .sort((a, b) => b.date.localeCompare(a.date))
 const categories = [...new Set(Object.values(workCategoryByFormat))]
+const categoryLabels: Partial<Record<WorkCategory, string>> = {
+  '展示・公演': '展示・公演 (仮)',
+  '周遊・街歩き': '周遊・街歩き (仮)',
+}
 const showAll = computed(() => selectedWorkCategories.value.length === 0)
 const visibleWorks = computed(() =>
   showAll.value
@@ -28,10 +32,10 @@ function toggleCategory(category: WorkCategory) {
 
 <template>
   <div class="works-list">
-    <h1>作品一覧</h1>
-    <div class="work-filters" role="group" aria-label="作品の分類">
+    <h1>作品一覧 (仮)</h1>
+    <div class="work-filters" role="group" aria-label="作品の分類 (仮)">
       <button type="button" :aria-pressed="showAll" @click="selectedWorkCategories = []">
-        <span aria-hidden="true">✓</span>すべて
+        <span aria-hidden="true">✓</span>すべて (仮)
       </button>
       <button
         v-for="category in categories"
@@ -40,10 +44,10 @@ function toggleCategory(category: WorkCategory) {
         :aria-pressed="selectedWorkCategories.includes(category)"
         @click="toggleCategory(category)"
       >
-        <span aria-hidden="true">✓</span>{{ category }}
+        <span aria-hidden="true">✓</span>{{ categoryLabels[category] ?? category }}
       </button>
     </div>
-    <p class="work-count" role="status">{{ visibleWorks.length }}件／全{{ works.length }}件</p>
+    <p class="work-count" role="status">{{ visibleWorks.length }}件／全{{ works.length }}件 (仮)</p>
     <div class="entries">
       <WorkCard v-for="{ work, date } in visibleWorks" :key="work.id" :work="work" :date="date" />
     </div>

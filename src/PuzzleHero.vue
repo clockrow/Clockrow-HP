@@ -18,14 +18,14 @@ for (let z = 0; z < 3; z++) {
 <template>
   <div class="intro">
     <div>
-      <h1>日常に、<span>謎</span>を。</h1>
+      <h1>日常に、<span>謎</span>を。<small> (仮)</small></h1>
       <p>
-        東京科学大学の学生を中心に活動する<br class="intro-break" />謎解き制作集団 C-lock-row
-        です。<br />公演や展示、街歩き、Web謎を作っています。
+        東京科学大学の学生を中心に活動する<br class="intro-break" />謎解き制作集団 C-lock-row です。
+        (仮)<br />公演や展示、街歩き、Web謎を作っています。 (仮)
       </p>
       <div class="intro-actions">
         <RouterLink :to="{ query: $route.query, hash: '#performance' }"
-          >今後の公演<span aria-hidden="true">↓</span></RouterLink
+          >今後の公演 (仮)<span aria-hidden="true">↓</span></RouterLink
         >
       </div>
     </div>
